@@ -134,7 +134,13 @@ export default function HeroSection() {
                           type="button"
                           onClick={() => {
                             const dateInput = document.getElementById('checkin-date') as HTMLInputElement;
-                            dateInput?.showPicker?.() || dateInput?.click();
+                            if (dateInput) {
+                              if (typeof dateInput.showPicker === 'function') {
+                                dateInput.showPicker();
+                              } else {
+                                dateInput.click();
+                              }
+                            }
                           }}
                           className="w-full flex items-center justify-between bg-[#faf9f7] border border-gray-200 rounded-lg px-4 py-3 text-left hover:bg-[#f5f4f2] transition-colors"
                         >
@@ -182,7 +188,13 @@ export default function HeroSection() {
                           type="button"
                           onClick={() => {
                             const dateInput = document.getElementById('checkout-date') as HTMLInputElement;
-                            dateInput?.showPicker?.() || dateInput?.click();
+                            if (dateInput) {
+                              if (typeof dateInput.showPicker === 'function') {
+                                dateInput.showPicker();
+                              } else {
+                                dateInput.click();
+                              }
+                            }
                           }}
                           className="w-full flex items-center justify-between bg-[#faf9f7] border border-gray-200 rounded-lg px-4 py-3 text-left hover:bg-[#f5f4f2] transition-colors"
                         >
