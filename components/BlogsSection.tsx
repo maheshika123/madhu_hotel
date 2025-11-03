@@ -33,7 +33,7 @@ export default function BlogsSection() {
   ];
 
   return (
-    <section className="w-full py-16 md:py-20 lg:py-24 bg-white">
+    <section id="news" className="w-full py-16 md:py-20 lg:py-24 bg-white">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
         {/* Main Title */}
         <div className="mb-10 sm:mb-12 md:mb-16 text-center">

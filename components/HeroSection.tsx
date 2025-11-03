@@ -1,15 +1,58 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export default function HeroSection() {
   const [checkIn, setCheckIn] = useState("Thu, 28 Mar 2024");
   const [checkOut, setCheckOut] = useState("Sat, 30 Mar 2024");
   const [rooms, setRooms] = useState("1 Room");
   const [guests, setGuests] = useState("2 Adults");
+  const [isRoomsOpen, setIsRoomsOpen] = useState(false);
+  const [isGuestsOpen, setIsGuestsOpen] = useState(false);
+  
+  const roomOptions = ["1 Room", "2 Rooms", "3 Rooms", "4 Rooms", "5 Rooms"];
+  const guestOptions = ["1 Adult", "2 Adults", "3 Adults", "4 Adults", "5 Adults", "6+ Adults"];
+
+  const handleRoomSelect = (room: string) => {
+    setRooms(room);
+    setIsRoomsOpen(false);
+  };
+
+  const handleGuestSelect = (guest: string) => {
+    setGuests(guest);
+    setIsGuestsOpen(false);
+  };
+
+  const handleCheckAvailability = () => {
+    // Navigate to rooms section or show booking modal
+    window.location.href = "#rooms";
+  };
+
+  const handleExploreRooms = () => {
+    window.location.href = "#rooms";
+  };
+
+  const roomsRef = useRef<HTMLDivElement>(null);
+  const guestsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (roomsRef.current && !roomsRef.current.contains(event.target as Node)) {
+        setIsRoomsOpen(false);
+      }
+      if (guestsRef.current && !guestsRef.current.contains(event.target as Node)) {
+        setIsGuestsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
-    <section className="relative w-full mt-[112px] py-8 md:py-12 lg:py-20 bg-white">
+    <section id="home" className="relative w-full mt-[112px] py-8 md:py-12 lg:py-20 bg-white">
       {/* Content Container */}
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
         <div className="relative flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
@@ -37,7 +80,10 @@ export default function HeroSection() {
                       </span>
                     </h1>
                   </div>
-                  <button className="inline-flex items-center gap-2 bg-[#f5e6d3] hover:bg-[#ede0d0] text-gray-700 font-medium px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg transition-colors duration-200 shadow-sm font-[var(--font-sans)] text-sm sm:text-base">
+                  <button 
+                    onClick={handleExploreRooms}
+                    className="inline-flex items-center gap-2 bg-[#f5e6d3] hover:bg-[#ede0d0] text-gray-700 font-medium px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg transition-colors duration-200 shadow-sm font-[var(--font-sans)] text-sm sm:text-base"
+                  >
                     <span>Explore Rooms</span>
                     <svg
                       width="18"
@@ -72,8 +118,24 @@ export default function HeroSection() {
                         CHECK-IN
                       </label>
                       <div className="relative">
+                        <input
+                          type="date"
+                          id="checkin-date"
+                          className="absolute opacity-0 w-0 h-0"
+                          onChange={(e) => {
+                            if (e.target.value) {
+                              const date = new Date(e.target.value);
+                              const options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+                              setCheckIn(date.toLocaleDateString('en-US', options));
+                            }
+                          }}
+                        />
                         <button
                           type="button"
+                          onClick={() => {
+                            const dateInput = document.getElementById('checkin-date') as HTMLInputElement;
+                            dateInput?.showPicker?.() || dateInput?.click();
+                          }}
                           className="w-full flex items-center justify-between bg-[#faf9f7] border border-gray-200 rounded-lg px-4 py-3 text-left hover:bg-[#f5f4f2] transition-colors"
                         >
                           <span className="text-gray-700 font-medium font-[var(--font-sans)]">
@@ -104,8 +166,24 @@ export default function HeroSection() {
                         CHECK-OUT
                       </label>
                       <div className="relative">
+                        <input
+                          type="date"
+                          id="checkout-date"
+                          className="absolute opacity-0 w-0 h-0"
+                          onChange={(e) => {
+                            if (e.target.value) {
+                              const date = new Date(e.target.value);
+                              const options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+                              setCheckOut(date.toLocaleDateString('en-US', options));
+                            }
+                          }}
+                        />
                         <button
                           type="button"
+                          onClick={() => {
+                            const dateInput = document.getElementById('checkout-date') as HTMLInputElement;
+                            dateInput?.showPicker?.() || dateInput?.click();
+                          }}
                           className="w-full flex items-center justify-between bg-[#faf9f7] border border-gray-200 rounded-lg px-4 py-3 text-left hover:bg-[#f5f4f2] transition-colors"
                         >
                           <span className="text-gray-700 font-medium font-[var(--font-sans)]">
@@ -135,9 +213,13 @@ export default function HeroSection() {
                       <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2 font-[var(--font-sans)]">
                         ROOMS
                       </label>
-                      <div className="relative">
+                      <div className="relative" ref={roomsRef}>
                         <button
                           type="button"
+                          onClick={() => {
+                            setIsRoomsOpen(!isRoomsOpen);
+                            setIsGuestsOpen(false);
+                          }}
                           className="w-full flex items-center justify-between bg-[#faf9f7] border border-gray-200 rounded-lg px-4 py-3 text-left hover:bg-[#f5f4f2] transition-colors"
                         >
                           <span className="text-gray-700 font-medium font-[var(--font-sans)]">{rooms}</span>
@@ -150,10 +232,27 @@ export default function HeroSection() {
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
+                            className={`transition-transform duration-200 ${isRoomsOpen ? 'rotate-180' : ''}`}
                           >
                             <polyline points="6 9 12 15 18 9" />
                           </svg>
                         </button>
+                        {isRoomsOpen && (
+                          <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                            {roomOptions.map((option) => (
+                              <button
+                                key={option}
+                                type="button"
+                                onClick={() => handleRoomSelect(option)}
+                                className={`w-full text-left px-4 py-3 text-gray-700 font-medium font-[var(--font-sans)] hover:bg-[#f5e6d3] transition-colors ${
+                                  rooms === option ? 'bg-[#f5e6d3]' : ''
+                                }`}
+                              >
+                                {option}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -162,9 +261,13 @@ export default function HeroSection() {
                       <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2 font-[var(--font-sans)]">
                         GUESTS
                       </label>
-                      <div className="relative">
+                      <div className="relative" ref={guestsRef}>
                         <button
                           type="button"
+                          onClick={() => {
+                            setIsGuestsOpen(!isGuestsOpen);
+                            setIsRoomsOpen(false);
+                          }}
                           className="w-full flex items-center justify-between bg-[#faf9f7] border border-gray-200 rounded-lg px-4 py-3 text-left hover:bg-[#f5f4f2] transition-colors"
                         >
                           <span className="text-gray-700 font-medium font-[var(--font-sans)]">{guests}</span>
@@ -177,15 +280,35 @@ export default function HeroSection() {
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
+                            className={`transition-transform duration-200 ${isGuestsOpen ? 'rotate-180' : ''}`}
                           >
                             <polyline points="6 9 12 15 18 9" />
                           </svg>
                         </button>
+                        {isGuestsOpen && (
+                          <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                            {guestOptions.map((option) => (
+                              <button
+                                key={option}
+                                type="button"
+                                onClick={() => handleGuestSelect(option)}
+                                className={`w-full text-left px-4 py-3 text-gray-700 font-medium font-[var(--font-sans)] hover:bg-[#f5e6d3] transition-colors ${
+                                  guests === option ? 'bg-[#f5e6d3]' : ''
+                                }`}
+                              >
+                                {option}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     {/* Check Availability Button */}
-                    <button className="w-full mt-6 inline-flex items-center justify-center gap-2 bg-[#f5e6d3] hover:bg-[#ede0d0] text-gray-800 font-medium px-6 py-3 rounded-lg transition-colors duration-200 shadow-sm font-[var(--font-sans)]">
+                    <button 
+                      onClick={handleCheckAvailability}
+                      className="w-full mt-6 inline-flex items-center justify-center gap-2 bg-[#f5e6d3] hover:bg-[#ede0d0] text-gray-800 font-medium px-6 py-3 rounded-lg transition-colors duration-200 shadow-sm font-[var(--font-sans)]"
+                    >
                       <span>Check Availability</span>
                       <svg
                         width="20"

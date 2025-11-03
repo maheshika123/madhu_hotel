@@ -12,37 +12,37 @@ export default function Footer() {
               </h4>
               <nav className="flex flex-col space-y-3.5">
                 <a 
-                  href="#" 
+                  href="#home" 
                   className="text-gray-700 hover:text-[#c98f5a] font-[var(--font-sans)] text-base transition-all duration-200 hover:translate-x-1 inline-block"
                 >
                   Home
                 </a>
                 <a 
-                  href="#" 
+                  href="#about" 
                   className="text-gray-700 hover:text-[#c98f5a] font-[var(--font-sans)] text-base transition-all duration-200 hover:translate-x-1 inline-block"
                 >
                   About Us
                 </a>
                 <a 
-                  href="#" 
+                  href="#rooms" 
                   className="text-gray-700 hover:text-[#c98f5a] font-[var(--font-sans)] text-base transition-all duration-200 hover:translate-x-1 inline-block"
                 >
                   Our Rooms
                 </a>
                 <a 
-                  href="#" 
+                  href="#services" 
                   className="text-gray-700 hover:text-[#c98f5a] font-[var(--font-sans)] text-base transition-all duration-200 hover:translate-x-1 inline-block"
                 >
                   Services
                 </a>
                 <a 
-                  href="#" 
+                  href="#news" 
                   className="text-gray-700 hover:text-[#c98f5a] font-[var(--font-sans)] text-base transition-all duration-200 hover:translate-x-1 inline-block"
                 >
                   News
                 </a>
                 <a 
-                  href="#" 
+                  href="#contact" 
                   className="text-gray-700 hover:text-[#c98f5a] font-[var(--font-sans)] text-base transition-all duration-200 hover:translate-x-1 inline-block"
                 >
                   Contact

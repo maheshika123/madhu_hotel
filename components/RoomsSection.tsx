@@ -9,7 +9,7 @@ export default function RoomsSection() {
   ];
 
   return (
-    <section className="w-full pt-8 md:pt-12 lg:pt-16 pb-16 md:pb-20 lg:pb-24 bg-white">
+    <section id="rooms" className="w-full pt-8 md:pt-12 lg:pt-16 pb-16 md:pb-20 lg:pb-24 bg-white">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
         {/* Header with Button */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 mb-8 sm:mb-10 md:mb-12">

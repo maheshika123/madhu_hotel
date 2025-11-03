@@ -1,6 +1,6 @@
 export default function AboutSection() {
   return (
-    <section className="w-full pt-16 md:pt-20 lg:pt-24 pb-8 md:pb-12 bg-white">
+    <section id="about" className="w-full pt-16 md:pt-20 lg:pt-24 pb-8 md:pb-12 bg-white">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
         {/* Main Title */}
         <div className="mb-8 md:mb-12 text-center">
